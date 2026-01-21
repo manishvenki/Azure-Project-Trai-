@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celceya Tuitions | Excellence in Learning</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #b45309;
+            --accent-light: #fef3c7;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.7;
+            color: var(--text-main);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn-enroll {
+            background: var(--primary);
+            color: var(--white) !important;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .btn-enroll:hover {
+            background: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: #cbd5e1;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-main {
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-filled { background: var(--accent); color: white; }
+        .btn-outline { border: 2px solid white; color: white; }
+        .btn-outline:hover { background: white; color: var(--primary); }
+
+        /* Welcome Section */
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .welcome-img {
+            width: 100%;
+            height: 450px;
+            background: url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            border-radius: 8px;
+            box-shadow: 20px 20px 0px var(--accent-light);
+        }
+
+        .section-tag {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Statistics */
+        .stats-bar {
+            background: var(--primary);
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            color: var(--accent);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Programs/Departments */
+        .bg-grey { background-color: var(--bg-light); }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .program-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-top: 4px solid transparent;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            border-top: 4px solid var(--accent);
+        }
+
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-light);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-card h4 {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+
+        /* Faculty Section */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .faculty-card {
+            text-align: center;
+        }
+
+        .faculty-img {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #e2e8f0;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            padding: 80px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-title {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links a { color: inherit; text-decoration: none; }
+        .footer-links a:hover { color: var(--accent); }
+
+        @media (max-width: 968px) {
+            .hero h1 { font-size: 2.5rem; }
+            .welcome-grid, .programs-grid, .footer-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+            .navbar { padding: 1rem 5%; }
+            .nav-links { display: none; }
+            .welcome-img { height: 300px; }
+            .faculty-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i data-lucide="graduation-cap"></i>
+            Celceya <span>Tuitions</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#faculty">Faculty</a></li>
+            <li><a href="#contact" class="btn-enroll">Enroll Now</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="container">
+            <div class="hero-content reveal">
+                <h1>Nurturing Curiosity,<br>Building <span style="color:var(--accent)">Leaders</span>.</h1>
+                <p>Welcome to Celceya Tuitions, where academic rigorous meets personalized mentorship. We provide a world-class environment for students to master the skills of tomorrow.</p>
+                <div class="hero-btns">
+                    <a href="#about" class="btn-main btn-filled">Discover Our Vision</a>
+                    <a href="#departments" class="btn-main btn-outline">Academic Programs</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="section">
+        <div class="container">
+            <div class="welcome-grid">
+                <div class="welcome-img reveal"></div>
+                <div class="welcome-text reveal">
+                    <span class="section-tag">Since 2012</span>
+                    <h2 class="section-title">A Tradition of Academic Excellence</h2>
+                    <p>At Celceya, we don't just teach; we inspire. Our educational philosophy is rooted in the belief that every student possesses unique talents that require a specific key to unlock.</p>
+                    <p style="margin-top: 1rem;">From advanced STEM curricula to intensive humanities workshops, our programs are designed by leading educators to bridge the gap between classroom theory and real-world application.</p>
+                    <div style="margin-top: 2rem; display: flex; gap: 1.5rem;">
+                        <div>
+                            <i data-lucide="check-circle" style="color:var(--accent)"></i>
+                            <strong>Certified Mentors</strong>
+                        </div>
+                        <div>
+                            <i data-lucide="check-circle" style="color:var(--accent)"></i>
+                            <strong>Modern Labs</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <h3>12k+</h3>
+                    <p>Students Graduated</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3>98%</h3>
+                    <p>Success Rate</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3>50+</h3>
+                    <p>Expert Faculty</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3>15</h3>
+                    <p>Subject Specializations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="departments" class="section bg-grey">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <span class="section-tag">Our Academics</span>
+                <h2 class="section-title">Specialized Departments</h2>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card reveal">
+                    <div class="icon-box"><i data-lucide="beaker"></i></div>
+                    <h4>Pure Sciences</h4>
+                    <p>In-depth exploration of Physics, Chemistry, and Biology through hands-on experimentation and rigorous theory.</p>
+                </div>
+                <div class="program-card reveal">
+                    <div class="icon-box"><i data-lucide="calculator"></i></div>
+                    <h4>Advanced Mathematics</h4>
+                    <p>Mastering logic and numbers. Our curriculum covers competitive math, calculus, and algebraic reasoning.</p>
+                </div>
+                <div class="program-card reveal">
+                    <div class="icon-box"><i data-lucide="globe"></i></div>
+                    <h4>Humanities & Arts</h4>
+                    <p>Developing critical thinking through history, literature, and social sciences for a well-rounded perspective.</p>
+                </div>
+                <div class="program-card reveal">
+                    <div class="icon-box"><i data-lucide="code"></i></div>
+                    <h4>Computer Science</h4>
+                    <p>From algorithmic logic to full-stack development. We prepare students for the digital-first economy.</p>
+                </div>
+                <div class="program-card reveal">
+                    <div class="icon-box"><i data-lucide="briefcase"></i></div>
+                    <h4>Commerce & Finance</h4>
+                    <p>Understanding the foundations of business, economics, and accountancy for future entrepreneurs.</p>
+                </div>
+                <div class="program-card reveal">
+                    <div class="icon-box"><i data-lucide="languages"></i></div>
+                    <h4>Linguistic Excellence</h4>
+                    <p>Advanced proficiency programs in English and regional languages to ensure global communication skills.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faculty" class="section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <span class="section-tag">The Mentors</span>
+                <h2 class="section-title">Our Distinguished Faculty</h2>
+            </div>
+            <div class="faculty-grid">
+                <div class="faculty-card reveal">
+                    <img src="https://i.pravatar.cc/300?img=68" alt="Tutor" class="faculty-img">
+                    <h4>Dr. Julian Vance</h4>
+                    <p class="section-tag" style="font-size: 0.7rem;">Head of Science</p>
+                </div>
+                <div class="faculty-card reveal">
+                    <img src="https://i.pravatar.cc/300?img=47" alt="Tutor" class="faculty-img">
+                    <h4>Sarah Jenkins</h4>
+                    <p class="section-tag" style="font-size: 0.7rem;">Math Specialist</p>
+                </div>
+                <div class="faculty-card reveal">
+                    <img src="https://i.pravatar.cc/300?img=12" alt="Tutor" class="faculty-img">
+                    <h4>Robert Chen</h4>
+                    <p class="section-tag" style="font-size: 0.7rem;">History & Arts</p>
+                </div>
+                <div class="faculty-card reveal">
+                    <img src="https://i.pravatar.cc/300?img=32" alt="Tutor" class="faculty-img">
+                    <h4>Elena Rodriguez</h4>
+                    <p class="section-tag" style="font-size: 0.7rem;">Tech Mentor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">Celceya <span>Tuitions</span></div>
+                    <p>Building the next generation of innovators and leaders through dedicated academic support and character building.</p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#departments">Departments</a></li>
+                        <li><a href="#faculty">Our Faculty</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Admissions</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Enrollment Form</a></li>
+                        <li><a href="#">Scholarships</a></li>
+                        <li><a href="#">Fee Structure</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Contact Us</h4>
+                    <p>123 Education Lane, Academic Plaza<br>New Delhi, 110001</p>
+                    <p style="margin-top: 1rem;">Phone: +91 98765 43210</p>
+                    <p>Email: contact@celceya.edu</p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid #334155; padding-top: 2rem; text-align: center; font-size: 0.85rem;">
+                <p>&copy; 2024 Celceya Tuitions. All Rights Reserved. Designed for Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Scroll Reveal Animation
+        const reveal = () => {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const revealTop = reveals[i].getBoundingClientRect().top;
+                const revealPoint = 100;
+
+                if (revealTop < windowHeight - revealPoint) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        };
+
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', reveal);
+
+        // Navbar scroll effect
+        window.onscroll = function() {
+            const nav = document.querySelector('.navbar');
+            if (window.pageYOffset > 50) {
+                nav.style.padding = "1rem 10%";
+            } else {
+                nav.style.padding = "1.5rem 10%";
+            }
+        };
+    </script>
+</body>
+</html>
