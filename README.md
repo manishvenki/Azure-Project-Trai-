@@ -1,6 +1,4 @@
-Celceya Tuitions Website
-
-A professional, modern, and formal school website template designed for educational institutions, tuition centers, and academies. This project focuses on academic prestige, clarity of information, and smooth user interactions.
+professional, modern, and formal school website template designed for educational institutions, tuition centers, and academies. This project focuses on academic prestige, clarity of information, and smooth user interactions.
 
 🚀 Features
 
